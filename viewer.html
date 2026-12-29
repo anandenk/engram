@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A slowly turning 3D galaxy map of a personal knowledge base, where each note is a bright star surrounded by its ideas and a black hole opens a dashboard. Drag to orbit, click stars to read notes, replay how the notes grew over time, and ask questions answered from the notes. Also called a second brain, graph view or mind map.">
 <link rel="icon" href="__ICON_URI__">
 <style>
+/* CHROME */
 @font-face{font-family:"Geist";font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,__GEIST__) format("woff2")}
 @font-face{font-family:"Geist Mono";font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,__GEIST_MONO__) format("woff2")}
 :root{--font:Geist,Inter,-apple-system,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--bg:#000;--panel:#0f1011;--panel2:#161718;--line:#1d1e21;--line2:#2a2b2f;--ink:#f7f8f8;--soft:#d0d6e0;--dim:#8a8f98;--faint:#62666d;--amber:#f5a524;--orange:#f0833a;--green:#34d399;--blue:#3b82f6;--purple:#8b5cf6;--ease:cubic-bezier(.32,.72,0,1)}
@@ -34,11 +35,7 @@ body:not(.ready) #labels{opacity:0}
 /* top-left HUD */
 #hud{position:fixed;top:18px;left:22px;z-index:3;max-width:300px;pointer-events:none}
 #hud>*{pointer-events:auto}
-.title{font-size:12px;font-weight:600;letter-spacing:-.01em}
-.sub{font-size:10.5px;color:var(--faint)}
 #fps{font-variant-numeric:tabular-nums}
-.brandline{display:flex;align-items:center;gap:9px}
-.logo{width:26px;height:26px;flex:none;opacity:.95}
 
 /* time travel */
 #timebar{position:fixed;left:50%;bottom:60px;z-index:3;display:flex;align-items:center;gap:10px;width:min(520px,calc(100vw - 32px));padding:6px 10px;border-radius:12px;background:rgba(18,18,20,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.07);opacity:0;pointer-events:none;transform:translate(-50%,6px);transition:opacity .35s var(--ease),transform .45s var(--ease)}
@@ -138,8 +135,6 @@ body.time #timebar{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #term .th button{border:0;background:none;color:var(--dim);cursor:pointer;border-radius:6px;height:24px;padding:0 8px;font:11px var(--font)}
 #term .th button:hover{background:rgba(255,255,255,.08);color:#fff}
 #tbody{flex:1;padding:8px 4px 4px 10px;min-height:0}
-.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(18,18,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:5px 14px;font-size:11.5px;color:var(--soft);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
-.pill:hover{background:rgba(40,40,44,.85);border-color:rgba(255,255,255,.22);color:#fff}
 #back{display:none;margin-top:0}
 body.focus #back{display:inline-flex}
 body.focus .brandline{display:none}
@@ -167,8 +162,6 @@ body.focus .brandline{display:none}
 /* panels */
 .panel{position:fixed;z-index:5;top:56px;right:20px;bottom:64px;width:min(440px,calc(100vw - 40px));background:rgba(15,16,17,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line2);border-radius:14px;overflow:auto;opacity:0;transform:translateX(18px);pointer-events:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
 .panel.open{opacity:1;transform:none;pointer-events:auto}
-.x{position:sticky;top:0;float:right;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:var(--dim);cursor:pointer;z-index:1;font-size:14px;line-height:1}
-.x:hover{background:rgba(255,255,255,.15);color:#fff}
 #pages{padding:16px 12px}
 #pages h3{margin:2px 8px 10px;font-size:15px;font-weight:550}
 .search{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12.5px;padding:8px 12px;border-radius:10px;outline:none;transition:border-color .2s}

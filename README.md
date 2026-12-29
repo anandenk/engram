@@ -82,6 +82,29 @@ Run setup again any time; it only changes what it added. `python3 ~/engram/setup
 Claude Code and leaves your notes alone. Just want to look first? `python3 build.py` builds the example brain into
 `example-vault/brain.html`.
 
+## KB vault memory map
+
+This fork adds a local memory map for structured KB vaults. Run the builder directly using the Python environment with `kb-app` installed.
+
+```sh
+/path/to/kb-app/.venv/bin/python build.py /path/to/kb-app/fixtures/sample-vault --kb-vault --today 2026-12-18
+open brain.html
+```
+
+Once you have checked the fictional sample, use the same command with your vault directory and omit `--today`. The snapshot date is used to display archive timing. The map reads saved scores and statuses from your vault. Rebuild after updating the source files or running the vault's own decay job.
+
+- Strength runs left to right from high to low. Importance runs bottom to top. Diamonds mark pinned notes.
+- Select Active, Cooling, or Fading to focus that band. Select a star to read its note and see its links. Related state and theme records have their own summaries.
+- Open Archive to browse archived memories and see notes approaching the archive threshold. The vault's decay job handles archiving.
+
+The KB build writes a single offline `brain.html` beside the builder by default. Use `-o` for another path outside the vault. The output contains the full memory note text and summaries of directly linked state and theme records. Keep it local and out of Git. Open the file directly in your browser.
+
+To run the integration tests from the fork, use the same Python environment and point `KB_SAMPLE_VAULT` at the fictional fixture.
+
+```sh
+KB_SAMPLE_VAULT=/path/to/kb-app/fixtures/sample-vault /path/to/kb-app/.venv/bin/python -m unittest discover -s tests -v
+```
+
 ## Writing notes for it
 
 Plain Markdown with `[[wikilinks]]`, like Obsidian. A few conventions light up more features:

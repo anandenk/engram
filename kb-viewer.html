@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>__TITLE__ · Memory map</title>
+<link rel="icon" href="__ICON_URI__">
+<style>
+@font-face{font-family:Geist;src:url(data:font/woff2;base64,__GEIST__) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(data:font/woff2;base64,__GEIST_MONO__) format("woff2");font-weight:100 900;font-display:swap}
+/* CHROME */
+/* KB_STYLE */
+</style>
+</head>
+<body>
+<main>
+<section class="scene" id="scene" aria-label="Memory map">
+  <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+  <header class="hud">
+    <div class="brandline">
+      <img src="__ICON_URI__" alt="" class="logo">
+      <div><div class="title">__TITLE__</div><div class="sub">Local snapshot</div></div>
+    </div>
+    <div class="greet">
+      <h1>Memory map</h1>
+      <p class="sub" id="summary"></p>
+      <section class="hud-queue" id="queue" hidden aria-labelledby="queue-title">
+        <h2 class="hud-label" id="queue-title">Nearing archive</h2>
+        <button type="button" class="queue-row" id="next-archive"></button>
+      </section>
+      <label class="searchbox"><i class="lens" aria-hidden="true"></i><input type="search" placeholder="Find a memory…" id="search" aria-label="Find a memory"></label>
+    </div>
+  </header>
+  <nav class="top-actions" aria-label="Vault views">
+    <button type="button" class="pill" id="map" aria-pressed="true">Map</button>
+    <button type="button" class="pill" id="archive" aria-pressed="false">Archive</button>
+  </nav>
+  <div class="plot" id="plot" aria-label="Stars positioned by strength and importance">
+    <div class="rails" aria-hidden="true">
+      <i class="rail" style="top:0"></i><i class="rail" style="top:25%"></i><i class="rail" style="top:50%"></i><i class="rail" style="top:75%"></i>
+      <span class="axis-title">Importance</span>
+      <span class="rail-key" style="top:0">1.0</span><span class="rail-key" style="top:50%">.50</span><span class="rail-key" style="top:100%">0</span>
+      <i class="cutoff" data-cutoff="active"></i><i class="cutoff" data-cutoff="cooling"></i>
+      <i class="horizon" data-cutoff="archive"></i><i class="baseline"></i>
+      <span class="tick" style="left:0">1.0</span><span class="tick" data-tick="active"></span><span class="tick" data-tick="cooling"></span>
+      <span class="tick horizon-tick" data-tick="archive"></span><span class="tick" style="left:100%">0</span>
+      <span class="strength-title">Strength</span><span class="archive-title">Archive threshold</span>
+    </div>
+    <button type="button" class="zone active" data-filter="active" aria-pressed="false"><b>Active</b><small></small></button>
+    <button type="button" class="zone cooling" data-filter="cooling" aria-pressed="false"><b>Cooling</b><small></small></button>
+    <button type="button" class="zone fading" data-filter="fading" aria-pressed="false"><b>Fading</b><small></small></button>
+    <div class="edges" id="edges" aria-hidden="true"></div><div class="points" id="points"></div>
+    <output class="status" id="status" aria-live="polite" hidden></output>
+  </div>
+  <p class="footnote">Diamonds are pinned</p>
+  <div class="tools" aria-label="Map controls">
+    <button type="button" id="names" aria-pressed="false">Show names</button>
+    <button type="button" id="reset">Reset view</button>
+  </div>
+  <aside class="panel" id="panel" aria-label="Memory details" hidden>
+    <button type="button" class="x" id="close" aria-label="Close panel">×</button>
+    <div id="panel-content"></div>
+  </aside>
+</section>
+</main>
+<script>
+const snapshot = /*CONFIG*/{};
+const payload = /*DATA*/{};
+/* KB_SCRIPT */
+</script>
+</body>
+</html>
